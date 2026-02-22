@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: gmm-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount sample data so users can test immediately
+      - ./Bank_Personal_Loan_Modelling.xlsx:/app/backend/Bank_Personal_Loan_Modelling.xlsx:ro
+    environment:
+      - FLASK_ENV=production
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/status')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: gmm-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

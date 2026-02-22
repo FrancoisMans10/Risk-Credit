@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+.env
+*.pdf
+*.txt
+README.md
+Dockerfile.*
+docker-compose.yml
+nginx.conf
+.dockerignore
